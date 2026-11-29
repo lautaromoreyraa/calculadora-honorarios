@@ -29,27 +29,27 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 24
-          cache: npm
       - id: cotizacion
-        run: npm run actualizar-cotizaciones
+        run: pnpm run actualizar-cotizaciones
       - id: parche
         if: steps.cotizacion.outputs.cambio == 'true'
         run: |
           node scripts/controlar-archivos.ts datos/parametros.json
           echo "parche=$(git diff | base64 -w0)" >> "$GITHUB_OUTPUT"
       - if: steps.cotizacion.outputs.cambio == 'true'
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - if: steps.cotizacion.outputs.cambio == 'true'
-        run: npm run validar-datos
+        run: pnpm run validar-datos
       - if: steps.cotizacion.outputs.cambio == 'true'
-        run: npm run lint
+        run: pnpm run lint
       - if: steps.cotizacion.outputs.cambio == 'true'
-        run: npm test
+        run: pnpm test
       - if: steps.cotizacion.outputs.cambio == 'true'
-        run: npm run build
+        run: pnpm run build
 
   integrar:
     needs: cotizar
