@@ -1,0 +1,6 @@
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+strictDepBuilds: true
+allowBuilds: {}
+trustPolicyExclude:
+  - semver@6.3.1

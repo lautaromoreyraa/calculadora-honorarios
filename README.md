@@ -68,18 +68,20 @@ The state of the form lives in `useCalculadora`; `util/formulario.ts` translates
 
 ## Getting started
 
+Requires Node 24 and pnpm (the version pinned in `packageManager`).
+
 ```bash
-npm install
-npm run dev              # http://localhost:5173
+pnpm install
+pnpm dev                 # http://localhost:5173
 ```
 
 ### Quality checks
 
 ```bash
-npm test                 # Vitest: engine, data references, quote content, components
-npm run lint
-npm run validar-datos    # validates datos/ against its JSON Schemas
-npm run build            # type-check + production build
+pnpm test                # Vitest: engine, data references, quote content, components
+pnpm lint
+pnpm validar-datos       # validates datos/ against its JSON Schemas
+pnpm build               # type-check + production build
 ```
 
 Tests also check that every cross-reference between data files resolves and that no amount is hard-coded in `src/`.
@@ -91,6 +93,6 @@ Tests also check that every cross-reference between data files resolves and that
 | **Verification** | Runs on every pull request: data validation, lint, type-check, tests and build |
 | **Publish** | On every merge to `main`: repeats the verification, builds and deploys to Cloudflare Pages with `wrangler` |
 | **Daily USD rate** | Fetches the day's rate; if it changed, verifies the change, opens a pull request that touches only that value, merges it and publishes. A value below half or above double the previous one stops the run without changing anything |
-| **Weekly fuel price** | Every Monday, takes the median daytime price of regular gasoline per province from the Energy Secretariat's pump-price dataset; if it changed, verifies the change, opens a pull request that touches only `combustible.json`, merges it and publishes. A move beyond ±30 % stops the run. The Energy site does not answer cloud servers, so when it does not respond the run keeps the previous prices and ends with a warning; from a computer in Argentina, `npm run actualizar-combustible` does the same update |
+| **Weekly fuel price** | Every Monday, takes the median daytime price of regular gasoline per province from the Energy Secretariat's pump-price dataset; if it changed, verifies the change, opens a pull request that touches only `combustible.json`, merges it and publishes. A move beyond ±30 % stops the run. The Energy site does not answer cloud servers, so when it does not respond the run keeps the previous prices and ends with a warning; from a computer in Argentina, `pnpm actualizar-combustible` does the same update |
 
 Security headers served by Cloudflare are defined in `public/_headers`.
