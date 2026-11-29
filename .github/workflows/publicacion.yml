@@ -26,20 +26,21 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run validar-datos
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run validar-datos
+      - run: pnpm run lint
+      - run: pnpm test
+      - run: pnpm run build
       - name: Subir a Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          wrangler="npx --yes wrangler@4.147.0"
+          wrangler="pnpm dlx wrangler@4.147.0"
           $wrangler pages project create calculadora-honorarios-nea --production-branch=main || true
           $wrangler pages deploy dist --project-name=calculadora-honorarios-nea --branch=main
