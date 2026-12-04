@@ -42,13 +42,13 @@
     "combustible": { "maximaSubida": 0.3, "maximaBajada": 0.3 }
   },
   "dolarOficial": {
-    "valor": 1615,
-    "fecha": "2026-12-02",
+    "valor": 1621,
+    "fecha": "2026-12-04",
     "fuente": "BCRA, cotización de referencia (API de estadísticas cambiarias)"
   },
   "dolarBlue": {
-    "valor": 1675,
-    "fecha": "2026-12-03",
+    "valor": 1660,
+    "fecha": "2026-12-04",
     "fuente": "dolarapi.com, dólar blue (venta)"
   }
 }
